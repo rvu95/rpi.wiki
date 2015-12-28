@@ -26,6 +26,16 @@ Simpan file tersebut dan lakukan `exec bash`
 
 ###Konfigurasi Kernel Awal
 
+Untuk versi kernel 4.1.y ini, config default didapatkan dengan cara melakukan `modprobe configs`, selanjutnya file konfigurasi dalam bentuk `config.gz` dapat dilihat pada folder `/proc`. Ambil file konfigurasi tersebut dengan menggunakan `scp` ke host yang akan digunakan untuk proses cross compile.
+
+```
+zcat config.gz > .config
+sudo apt-get install bc
+cd linux
+make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs -k -j4
+```
+Opsi `-k` maksudnya adalah proses kompilasi tetap dilakukan meskipun ada error. Dan `-j4` adalah proses kompilasi dilakukan dengan menggunakan 4 job parallel. Angka 4 didapat dengan cara menggunakan command `nproc` untuk mengetahui unit komputasi yang tersedia pada host.
+
 ###Kompilasi Kernel Awal
 
 ###Kustomisasi Kernel
