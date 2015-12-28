@@ -3,5 +3,5 @@
 * [ Network and Connection ] (https://github.com/rvu95/rpi/wiki/Network-and-Connection)
 * [ GPIO ] (https://github.com/rvu95/rpi/wiki/GPIO)
 * [ Kernel Compilation ] (https://github.com/rvu95/rpi/wiki/Kernel-Compilation)
-* [ Bootscript ] ()
+* [ Bootscript ] (://github.com/rvu95/rpi/wiki/Bootscript)
 * [ Troubleshooting ] (https://github.com/rvu95/rpi/wiki/Troubleshooting)
