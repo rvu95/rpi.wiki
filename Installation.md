@@ -7,9 +7,31 @@ sudo dd if=2015-09-24-raspbian-wheezy.img of=/dev/sdb bs=4M
 
 Setelah itu pasang sd card pada raspberry pi, dan lanjutkan proses instalasi.
 
-Paska instalasi,saya memutuskan untuk menginstall beberapa hal berikut:
+
+### Ubah repository ke kambing
+Pasca instalasi,saya memutuskan untuk mengubah sources.list agar proses update bisa dilakukan di kambing.ui.ac.id:
+
 
 ```bash
-sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade
-sudo apt-get install -y nmap curl elinks isc-dhcp-server hostapd iptables tmux socat
+sudo su 
+vi /etc/apt/sources.list
+```
+
+Tambahkan baris berikut
+
+```
+deb http://kambing.ui.ac.id/raspbian/ wheezy main contrib non-free rpi
+deb-src http://kambing.ui.ac.id/raspbian/ wheezy main contrib non-free rpi
+
+deb http://mirrordirector.raspbian.org/raspbian/ wheezy main contrib non-free rpi
+deb-src http://mirrrordirector.raspbian.org/raspbian/ wheezy main contrib non-free rpi
+
+
+### Instalasi beberapa tools
+```
+Selanjutnya, saya menginstall beberapa hal berikut:
+
+```bash
+apt-get update && apt-get upgrade && apt-get dist-upgrade
+apt-get install -y nmap curl elinks iptables tmux socat
 ```
