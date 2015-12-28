@@ -1,6 +1,7 @@
-* Getting Started
+* [ Home ] (https://github.com/rvu95/rpi/wiki)
 * [Installation] (https://github.com/rvu95/rpi/wiki/Installation)
 * [ Network and Connection ] (https://github.com/rvu95/rpi/wiki/Network-and-Connection)
-* GPIO
+* [ GPIO ] (https://github.com/rvu95/rpi/wiki/GPIO)
 * [ Kernel Compilation ] (https://github.com/rvu95/rpi/wiki/Kernel-Compilation)
-* Bootscript
+* [ Bootscript ] ()
+* [ Troubleshooting ] (https://github.com/rvu95/rpi/wiki/Troubleshooting)
