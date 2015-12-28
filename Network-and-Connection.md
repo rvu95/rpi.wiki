@@ -1,4 +1,9 @@
+### Koneksi via lan
+
+Karena jaringan yang ada mengguankan proxy, maka lakukan `export http_proxy` dan `export https_proxy`
+
 ### Instalasi hostapd dan isc-dhcp-server
+
 Lakukan instalasi hostapd dan isc-dhcp-server. 
 
 ```bash
@@ -7,6 +12,7 @@ apt-get install -y hostapd isc-dhcp-server
 ```
 
 ### Konfigurasi IP static
+
 Karena mode awal setelah instalasi adalah interface eth0 dan wlan0 memiliki setting dynamic ip, selanjutnya untuk melakukan proses pembuatan akses point,  hal yang dilakukan adalah membuat ip interface wlan0 menjadi static.
 
 ``` bash
@@ -75,7 +81,7 @@ iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
 ```
 Simpan konfigurasi iptables:
 
-```
+```bash
 sh -c "iptables-save > /etc/iptables.ipv4.nat"
 ```
 
@@ -120,7 +126,7 @@ Kemudian comment bagian:
 ```
 Setelah itu uncomment bagian:
 
-```
+```bash
 # If this DHCP server is the official DHCP server for the local
 # network, the authoritative directive should be uncommented.
 authoritative;
