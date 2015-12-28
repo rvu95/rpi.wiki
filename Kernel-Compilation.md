@@ -32,7 +32,7 @@ Untuk versi kernel 4.1.y ini, config default didapatkan dengan cara melakukan `m
 
 Proses kompilasi awal dilakukan dengan menggunakan command berikut:
 
-```
+```bash
 zcat config.gz > .config
 sudo apt-get install bc
 cd linux
@@ -42,3 +42,28 @@ make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs -k -j4
 Opsi `-k` maksudnya adalah proses kompilasi tetap dilakukan meskipun ada error. Dan `-j4` adalah proses kompilasi dilakukan dengan menggunakan 4 job parallel. Angka 4 didapat dengan cara menggunakan command `nproc` untuk mengetahui unit komputasi yang tersedia pada host.
 
 ###Kustomisasi Kernel
+
+Proses kustomisasi kernel kali ini menggunakan opsi `xconfig` yaitu graphical based Linux compilation utility berbasis Qt. 
+
+```bash
+make ARCH=arm CROSS_COMPILE=$CCPREFIX xconfig
+make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs
+```
+###Instalasi Kernel Baru
+
+Proses instalasi kernel baru dapat dilakukan dengan proses berikut:
+
+```bash
+mkdir /tmp/mnt/fat32
+mkdir /tmp/mnt/ext4
+sudo mount /dev/mmcblk0p1 /tmp/mnt/fat32
+sudo mount /dev/mmcblk0p2 /tmp/mnt/ext4
+sudo make ARCH=arm CROSS_COMPILE=$CCPREFIX INSTALL_MOD_PATH=/tmp/mnt/ext4 modules_install
+sudo cp mnt/fat32/$KERNEL.img /tmp/mnt/fat32/$KERNEL.img.bak
+sudo scripts/mkknlimg arch/arm/boot/zImage /tmp/mnt/fat32/$KERNEL.img
+sudo cp arch/arm/boot/dts/*.dtb /tmp/mnt/fat32/
+sudo cp arch/arm/boot/dts/overlays/*.dtb* /tmp/mnt/fat32/overlays/
+sudo cp arch/arm/boot/dts/overlays/README /tmp/mnt/fat32/overlays/
+sudo umount /tmp/mnt/fat32
+sudo umount /tmp/mnt/ext4
+```
