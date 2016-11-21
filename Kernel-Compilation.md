@@ -80,3 +80,16 @@ sudo cp arch/arm/boot/dts/overlays/README /tmp/mnt/fat32/overlays/
 sudo umount /tmp/mnt/fat32
 sudo umount /tmp/mnt/ext4
 ```
+
+### Troubleshooting
+
+Buat sebuah program sederhana di both of RPI dan PC, misalnya:
+
+```c
+int main() {
+  return 0;
+}
+```
+
+Lakukan kompilasi program ini baik di RPI maupun PC, kemudian lihat dengan menggunakan `command` `file` apakah kedduanya sama atau tidak (kompilasi di PC menggunakan compiler yang akan dipakai untuk kompilasi kernel, misalnya saja program tadi diberi nama `nyan.c` maka kompilasinya sebagai berikut `$CCPREFIX"gcc" -o nyan nyan.c` dimana `CCPREFIX=~/tmp/tools/<compiler>`.
+
