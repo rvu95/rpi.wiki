@@ -6,6 +6,7 @@ Sebelum melakukan kompilasi kernel, proses update kernel dan firmware rpi dilaku
 sudo su -
 rpi-update
 ```
+Sebelum melakukan proses kompilasi, lihat versi kernel dengan menggunakan `command` berikut `uname -a`
 
 Hal pertama yang dilakukan adalah melakukan clone terhadap repository [raspberrypi/linux](https://github.com/raspberrypi/linux) dan [raspberrypi/tools](https://github.com/raspberrypi/tools) pada host yang akan digunakan untuk melakukan cross compile.
 
