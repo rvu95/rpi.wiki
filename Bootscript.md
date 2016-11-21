@@ -1,4 +1,4 @@
-Berikut merupakan contoh bootscript yang kami kerjakan:
+Berikut adalah sumber yang dapat digunakan untuk mempelajari [boot sequence](http://www.thegeekstuff.com/2011/02/Linux-boot-process/). Berikut merupakan contoh bootscript yang kami kerjakan:
 
 ```bash
 #!/bin/bash
@@ -33,3 +33,7 @@ Letakkan di bagian `/root`, kemudian edit `/boot/cmdline.txt`:
 ```
 dwc_otg.lpm_enable=0 console=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait init=/root/boot.sh quiet rw
 ```
+
+## Troubleshooting
+
+Letakan `bootscript` di dalam folder yang nantinya di-`mount` terlebih dahulu dalam proses `booting`. Misalnya saja di folder `/root`.
