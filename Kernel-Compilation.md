@@ -30,6 +30,13 @@ Simpan file tersebut dan lakukan `exec bash`
 
 Untuk versi kernel 4.1.y ini, config default didapatkan dengan cara melakukan `modprobe configs`, selanjutnya file konfigurasi dalam bentuk `config.gz` dapat dilihat pada folder `/proc`. Ambil file konfigurasi tersebut dengan menggunakan `scp` ke host yang akan digunakan untuk proses cross compile.
 
+Secara default juga terdapat konfigurasi kernel di dalam folder `linux/arch/arm/config` gunakan `command` berikut untuk mengambil konfigurasi tersebut:
+
+ ```bash
+cd ~/tmp/linux
+cp arch/arm/configs/bcmrpi_defconfig .config
+```
+
 ###Kompilasi Kernel Awal
 
 Proses kompilasi awal dilakukan dengan menggunakan command berikut: (pastikan branch saat ini sama dengan versi kernel yang digunakan, jika belum git checkout `<branch yang sama dengan versi kernel>`)
