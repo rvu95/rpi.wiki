@@ -1,6 +1,6 @@
 ### Koneksi via lan
 
-Karena jaringan yang ada mengguankan proxy, maka lakukan `export http_proxy` dan `export https_proxy`
+Lakukan instalasi `elinks` atau `lynx` apabila membutuhkan koneksi keluar. Instalasi dapat dilakukan dengan terlebih dahulu mengubah `/etc/apt/sources.list` dangan `repository` lokal. Setelah itu lakukan proses update dan upgrade. Karena jaringan yang ada mengguankan proxy, maka lakukan `export http_proxy` dan `export https_proxy`. Setelah itu lakukan `login` SSO jika menggunakan jaringan internal universitas.
 
 ### Instalasi hostapd dan isc-dhcp-server
 
