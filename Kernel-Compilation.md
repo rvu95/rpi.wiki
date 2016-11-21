@@ -32,7 +32,7 @@ Untuk versi kernel 4.1.y ini, config default didapatkan dengan cara melakukan `m
 
 ###Kompilasi Kernel Awal
 
-Proses kompilasi awal dilakukan dengan menggunakan command berikut: (pastikan branch saat ini sama dengan versi kernel yang digunakan, jika belum git checkout `branch`)
+Proses kompilasi awal dilakukan dengan menggunakan command berikut: (pastikan branch saat ini sama dengan versi kernel yang digunakan, jika belum git checkout `<branch yang sama dengan versi kernel>`)
 
 ```bash
 zcat config.gz > .config
