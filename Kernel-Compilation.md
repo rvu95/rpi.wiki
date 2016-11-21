@@ -55,6 +55,7 @@ Opsi `-k` maksudnya adalah proses kompilasi tetap dilakukan meskipun ada error. 
 Proses kustomisasi kernel kali ini menggunakan opsi `xconfig` yaitu graphical based Linux compilation utility berbasis Qt. 
 
 ```bash
+sudo apt-get install libqt4-dev pkg-config
 make ARCH=arm CROSS_COMPILE=$CCPREFIX xconfig
 make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs -k -j4
 ```
