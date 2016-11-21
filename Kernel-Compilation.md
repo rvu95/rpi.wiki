@@ -49,8 +49,10 @@ Proses kustomisasi kernel kali ini menggunakan opsi `xconfig` yaitu graphical ba
 
 ```bash
 make ARCH=arm CROSS_COMPILE=$CCPREFIX xconfig
-make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs
+make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs -k -j4
 ```
+Opsi `-k` maksudnya adalah proses kompilasi tetap dilakukan meskipun ada error. Dan `-j4` adalah proses kompilasi dilakukan dengan menggunakan 4 job parallel. Angka 4 didapat dengan cara menggunakan command `nproc` untuk mengetahui unit komputasi yang tersedia pada host.
+
 ###Instalasi Kernel Baru
 
 Proses instalasi kernel baru dapat dilakukan dengan proses berikut:
