@@ -10,6 +10,7 @@ rpi-update
 Hal pertama yang dilakukan adalah melakukan clone terhadap repository [raspberrypi/linux](https://github.com/raspberrypi/linux) dan [raspberrypi/tools](https://github.com/raspberrypi/tools) pada host yang akan digunakan untuk melakukan cross compile.
 
 ```bash
+cd
 mkdir tmp
 cd tmp
 git clone https://github.com/raspberrypi/linux.git
@@ -19,7 +20,7 @@ Selanjutnya dilakukan set up environment path untuk tools yang digunakan untuk m
 
 ```bash
 vi .bashrc
-export CCPREFIX=tmp/tools/arm-bcm2708/arm-bcm2708-linux-gnueabi/bin/arm-bcm2708-linux-gnueabi-
+export CCPREFIX=~/tmp/tools/arm-bcm2708/arm-bcm2708-linux-gnueabi/bin/arm-bcm2708-linux-gnueabi-
 ```
 
 Simpan file tersebut dan lakukan `exec bash`
@@ -54,8 +55,9 @@ make ARCH=arm CROSS_COMPILE=$CCPREFIX zImage modules dtbs
 Proses instalasi kernel baru dapat dilakukan dengan proses berikut:
 
 ```bash
-mkdir /tmp/mnt/fat32
-mkdir /tmp/mnt/ext4
+lsblk
+sudo mkdir -p /tmp/mnt/fat32
+sudo mkdir -p /tmp/mnt/ext4
 sudo mount /dev/mmcblk0p1 /tmp/mnt/fat32
 sudo mount /dev/mmcblk0p2 /tmp/mnt/ext4
 sudo make ARCH=arm CROSS_COMPILE=$CCPREFIX INSTALL_MOD_PATH=/tmp/mnt/ext4 modules_install
